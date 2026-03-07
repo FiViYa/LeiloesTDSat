@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -48,12 +51,6 @@ public class cadastroVIEW extends javax.swing.JFrame {
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setText("Valor:");
-
-        cadastroNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cadastroNomeActionPerformed(evt);
-            }
-        });
 
         btnCadastrar.setBackground(new java.awt.Color(153, 255, 255));
         btnCadastrar.setText("Cadastrar");
@@ -135,22 +132,32 @@ public class cadastroVIEW extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cadastroNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroNomeActionPerformed
-        
-        
-    }//GEN-LAST:event_cadastroNomeActionPerformed
-
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
         
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+        if (cadastroNome.getText().isBlank() || cadastroValor.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "Preencha os campos!", "Aviso", 2);
+        }
+        
+        else {
+            try {
+                ProdutosDTO produto = new ProdutosDTO();
+                String nome = cadastroNome.getText();
+                String valor = cadastroValor.getText();
+                String status = "À Venda";
+                produto.setNome(nome);
+                produto.setValor(Integer.parseInt(valor));
+                if (produto.getValor() < 0) {
+                    throw new NumberFormatException();
+                }
+                produto.setStatus(status);
+
+                ProdutosDAO produtodao = new ProdutosDAO();
+                produtodao.cadastrarProduto(produto);
+            }
+            catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Insira um valor válido!", "Aviso", 2);
+            }
+        }
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
