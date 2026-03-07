@@ -161,8 +161,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
             catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(null, "Insira um valor válido!", "Aviso", 2);
             }
-        }
-        
+        }      
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
