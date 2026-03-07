@@ -23,7 +23,7 @@ public class ProdutosDAO {
     ResultSet resultset;
     ArrayList<ProdutosDTO> listagem = new ArrayList<>();
     
-    public void cadastrarProduto (ProdutosDTO produto){
+    public boolean cadastrarProduto (ProdutosDTO produto) {
         
         conn = new conectaDAO().connectDB();
         try {
@@ -32,9 +32,13 @@ public class ProdutosDAO {
             prep.setInt(2, produto.getValor());
             prep.setString(3, produto.getStatus());
             prep.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Produto salvo!", "Sucesso", 1);
+            return true;
         }
-        catch (SQLException e) {}
-        
+        catch (SQLException | NullPointerException e) {
+            JOptionPane.showMessageDialog(null, "Produto não pôde ser salvo!", "Erro", 0);
+            return false;
+        }
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){

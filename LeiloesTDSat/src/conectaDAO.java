@@ -25,7 +25,8 @@ public class conectaDAO {
             conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=Fil159000@#");
             
         } catch (SQLException erro){
-            JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível conectar ao banco de dados!\n"
+                    + erro.getMessage(), "Erro", 0);
         }
         return conn;
     }
