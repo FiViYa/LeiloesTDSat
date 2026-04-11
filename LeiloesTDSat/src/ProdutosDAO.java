@@ -37,6 +37,24 @@ public class ProdutosDAO {
         }
     }
     
+        public void venderProduto(int id) {
+        conn = new conectaDAO().connectDB();
+        try {       
+            prep = conn.prepareStatement("UPDATE produtos SET status = ? WHERE id = ?");
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            if (prep.executeUpdate() == 0) {
+                JOptionPane.showMessageDialog(null, "Produto não encontrado!", "Erro", 0);
+            }
+            else {
+                JOptionPane.showMessageDialog(null, "Produto vendido!", "Sucesso", 1);
+            }
+        }
+        catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Produto não pôde ser vendido!", "Erro", 0);
+        }
+    }
+    
     public ArrayList<ProdutosDTO> listarProdutos() {
         conn = new conectaDAO().connectDB();
         try {
@@ -55,21 +73,22 @@ public class ProdutosDAO {
         return listagem;
     }
     
-    public void venderProduto(int id) {
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
         conn = new conectaDAO().connectDB();
-        try {       
-            prep = conn.prepareStatement("UPDATE produtos SET status = ? WHERE id = ?");
+        try {
+            prep = conn.prepareStatement("SELECT * FROM produtos WHERE status = ?");
             prep.setString(1, "Vendido");
-            prep.setInt(2, id);
-            if (prep.executeUpdate() == 0) {
-                JOptionPane.showMessageDialog(null, "Produto não encontrado!", "Erro", 0);
-            }
-            else {
-                JOptionPane.showMessageDialog(null, "Produto vendido!", "Sucesso", 1);
+            resultset = prep.executeQuery();
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                listagem.add(produto);
             }
         }
-        catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Produto não pôde ser vendido!", "Erro", 0);
-        }
+        catch (SQLException e) {}
+        return listagem;
     }
 }
