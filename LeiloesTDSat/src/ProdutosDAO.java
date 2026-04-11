@@ -53,5 +53,23 @@ public class ProdutosDAO {
         }
         catch (SQLException e) {}
         return listagem;
-    }        
+    }
+    
+    public void venderProduto(int id) {
+        conn = new conectaDAO().connectDB();
+        try {       
+            prep = conn.prepareStatement("UPDATE produtos SET status = ? WHERE id = ?");
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            if (prep.executeUpdate() == 0) {
+                JOptionPane.showMessageDialog(null, "Produto não encontrado!", "Erro", 0);
+            }
+            else {
+                JOptionPane.showMessageDialog(null, "Produto vendido!", "Sucesso", 1);
+            }
+        }
+        catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Produto não pôde ser vendido!", "Erro", 0);
+        }
+    }
 }
