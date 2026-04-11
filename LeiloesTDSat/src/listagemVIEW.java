@@ -50,6 +50,11 @@ public class listagemVIEW extends javax.swing.JFrame {
                 "ID", "Nome", "Valor", "Status"
             }
         ));
+        listaProdutos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                listaProdutosMousePressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(listaProdutos);
 
         jLabel1.setFont(new java.awt.Font("Lucida Fax", 0, 18)); // NOI18N
@@ -160,6 +165,11 @@ public class listagemVIEW extends javax.swing.JFrame {
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void listaProdutosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listaProdutosMousePressed
+        id_produto_venda.setText(String.valueOf(listaProdutos.getValueAt(
+                listaProdutos.getSelectedRow(), 0)));
+    }//GEN-LAST:event_listaProdutosMousePressed
 
     /**
      * @param args the command line arguments
